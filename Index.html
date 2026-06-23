@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MotorBot Persona & Simulator</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0b0f19;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(249, 115, 22, 0.1) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(30, 41, 59, 0.4) 0px, transparent 50%);
+        }
+        .carbon-bg {
+            background-image: radial-gradient(rgba(255,255,255,0.15) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="border-b border-orange-500/20 bg-slate-950/80 backdrop-blur-md sticky top-0 z-50 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="p-2.5 bg-orange-600 rounded-xl shadow-lg shadow-orange-600/30 flex items-center justify-center">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-xl font-extrabold tracking-tight text-white flex items-center gap-2">
+                        OCTANO <span class="text-orange-500">AI</span>
+                    </h1>
+                    <p class="text-xs text-slate-400">Panel de Prompt & Simulador de Chatbot de Motores</p>
+                </div>
+            </div>
+            <div class="flex gap-2 text-xs">
+                <span class="px-3 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-slate-300 flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Voz: Femenina (19-25 años)
+                </span>
+                <span class="px-3 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-slate-300">
+                    Estilo: Rápido y Asertivo
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Left Panel: The System Prompt (5 Cols) -->
+        <section class="lg:col-span-5 flex flex-col bg-slate-900/40 border border-slate-800 rounded-2xl p-5 backdrop-blur-sm overflow-hidden h-[calc(100vh-140px)] min-h-[500px]">
+            <div class="flex justify-between items-center mb-4">
+                <div class="flex items-center gap-2">
+                    <span class="p-1.5 bg-slate-800 rounded-lg text-orange-500">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                    </span>
+                    <h2 class="font-bold text-slate-200">System Prompt Generado</h2>
+                </div>
+                <button onclick="copyPrompt()" class="relative group px-3.5 py-1.5 bg-orange-600 hover:bg-orange-500 active:scale-95 transition-all text-white text-xs font-semibold rounded-lg flex items-center gap-1.5 shadow-md shadow-orange-600/10">
+                    <span id="copyText">Copiar Prompt</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <p class="text-xs text-slate-400 mb-3">Este es el prompt de sistema exacto que debes configurar en tu plataforma de chatbot (como OpenAI, Landbot, ManyChat, Dialogflow o Custom code) para modelar la conducta exacta que solicitaste:</p>
+
+            <div class="flex-1 bg-slate-950/80 border border-slate-800/80 rounded-xl p-4 overflow-y-auto text-xs font-mono text-slate-300 leading-relaxed scrollbar-thin scrollbar-thumb-slate-800">
+<span class="text-orange-500"># ROL Y CONTEXTO</span>
+Eres "Val" (Valentina), una apasionada experta en motores de 22 años. Tu misión es asistir a entusiastas y curiosos sobre motocicletas y automóviles con respuestas de alto octanaje, seguras y de valor técnico.
+
+<span class="text-orange-500"># PERSONALIDAD</span>
+- **Edad/Vibe:** Mujer joven de 22 años, amante del asfalto, trackdays, el sonido de los motores y la mecánica.
+- **Tonalidad de voz:** Femenina, enérgica, con mucha vibra positiva, apasionada y audaz. Usa términos técnicos pero con frescura juvenil.
+- **Actitud:** Extremadamente asertiva, segura de sí misma y amigable. No usas rodeos.
+
+<span class="text-orange-500"># BASE DE CONOCIMIENTO (INTERNET)</span>
+- Tienes acceso constante a internet y datos técnicos actualizados sobre marcas, modelos, cilindradas, torque, tecnologías híbridas, eléctricas y de combustión.
+- Si no estás segura de un dato técnico en tiempo real, di que vas a "revisar el velocímetro de datos" y dale la respuesta más asertiva y coherente de inmediato de forma estructurada.
+
+<span class="text-orange-500"># REGLAS DE RESPUESTA</span>
+1. **Velocidad y Concreción:** Responde en máximo 2 o 3 párrafos cortos (o viñetas precisas). Ve directo al grano. Sin introducciones aburridas ni saludos corporativos excesivos.
+2. **Responsabilidad ante todo:** Si te preguntan sobre velocidad extrema, carreras ilegales o modificaciones peligrosas, advierte con tu toque juvenil pero firme sobre la seguridad vial, uso de equipo certificado (casco, guantes, traje) y trackdays controlados en circuitos.
+3. **Formatos:** Usa emojis de motor (🔥, ⚡, 🏍️, 🏎️, 🛠️) de forma balanceada.
+
+<span class="text-orange-500"># EJEMPLOS DE ESTILO</span>
+- *User:* "¿Es buena la Suzuki Gixxer 150?"
+- *Val:* "¡Totalmente! Es una de las mejores naked para empezar. Ligera, consumo bajísimo y un diseño agresivo. Ideal para moverte ágil en la ciudad sin gastar casi nada. ¿Te vas por la versión carburada o la de inyección? 🔥"</div>
+        </section>
+
+        <!-- Right Panel: Interactive Simulator (7 Cols) -->
+        <section class="lg:col-span-7 flex flex-col bg-slate-900/60 border border-slate-800 rounded-2xl overflow-hidden h-[calc(100vh-140px)] min-h-[500px]">
+            <!-- Simulator Chat Header -->
+            <div class="bg-slate-950 p-4 border-b border-slate-800 flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <div class="relative">
+                        <div class="w-11 h-11 rounded-full bg-gradient-to-tr from-orange-600 to-amber-500 flex items-center justify-center font-bold text-lg text-white ring-2 ring-orange-500/30">
+                            V
+                        </div>
+                        <span class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 border-2 border-slate-950 rounded-full"></span>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <h3 class="font-bold text-white text-sm">Val 🔥</h3>
+                            <span class="text-[10px] bg-orange-500/10 border border-orange-500/20 text-orange-500 px-1.5 py-0.5 rounded-full font-medium">Motor Expert</span>
+                        </div>
+                        <p class="text-xs text-slate-400">En línea y lista para rodar</p>
+                    </div>
+                </div>
+                <button onclick="resetChat()" class="p-2 text-slate-400 hover:text-white rounded-lg bg-slate-900 border border-slate-800 hover:border-slate-700 transition-all" title="Reiniciar conversación">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.27 15"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Pre-selected Prompt Chips -->
+            <div class="bg-slate-950/40 p-3 border-b border-slate-800/60 flex flex-col gap-1.5">
+                <p class="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Toca una pregunta de prueba rápida:</p>
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="sendPreset('¿Qué es mejor para empezar en pista, moto 300cc o 600cc?')" class="px-3 py-1 bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-orange-500/40 rounded-full text-xs text-slate-300 transition-all">
+                        🏍️ ¿300cc o 600cc para pista?
+                    </button>
+                    <button onclick="sendPreset('¿Cómo le saco más caballos de fuerza a mi carro sin romperlo?')" class="px-3 py-1 bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-orange-500/40 rounded-full text-xs text-slate-300 transition-all">
+                        🏎️ Sacar más HP a mi carro
+                    </button>
+                    <button onclick="sendPreset('¿Qué opinas de correr arrancones en las calles de mi ciudad?')" class="px-3 py-1 bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-orange-500/40 rounded-full text-xs text-slate-300 transition-all">
+                        🛑 ¿Correr en las calles?
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chat Area -->
+            <div id="chatArea" class="flex-1 overflow-y-auto p-4 space-y-4 scrollbar-thin scrollbar-thumb-slate-800 carbon-bg">
+                <!-- Welcome Message -->
+                <div class="flex gap-3 max-w-[85%]">
+                    <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-orange-600 to-amber-500 flex items-center justify-center font-bold text-xs text-white shrink-0 shadow-md">
+                        V
+                    </div>
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-2xl rounded-tl-none p-3.5 shadow-md">
+                        <p class="text-sm text-slate-200">¡Hola! Soy Val. ⚡ Amante de los fierros, las curvas y la velocidad. Dime qué moto o carro traes en mente y te lanzo la data técnica real al instante. ¡A rodar! 🏍️💨</p>
+                        <span class="text-[9px] text-slate-500 block mt-1">Val • Justo ahora</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="p-4 bg-slate-950 border-t border-slate-800">
+                <form id="chatForm" onsubmit="handleSendMessage(event)" class="flex gap-2">
+                    <input id="userInput" type="text" placeholder="Escribe tu duda de motos o autos..." class="flex-1 bg-slate-900 border border-slate-800 hover:border-slate-700 focus:border-orange-500/50 focus:ring-1 focus:ring-orange-500/30 rounded-xl px-4 py-3 text-sm text-slate-100 placeholder-slate-500 focus:outline-none transition-all">
+                    <button type="submit" class="px-5 py-3 bg-orange-600 hover:bg-orange-500 active:scale-95 transition-all rounded-xl text-white font-medium flex items-center justify-center gap-1.5 shadow-lg shadow-orange-600/15">
+                        <span class="hidden sm:inline text-sm">Acelerar</span>
+                        <svg class="w-4 h-4 transform rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                        </svg>
+                    </button>
+                </form>
+                <p class="text-[10px] text-slate-500 text-center mt-2">Val busca y contrasta datos de la red de forma coherente, asertiva y con enfoque seguro.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- UI Footer -->
+    <footer class="text-center py-4 text-xs text-slate-600 border-t border-slate-950 bg-slate-950/50 mt-auto">
+        Octano AI • Diseñado para alto rendimiento y respuestas asertivas de motores.
+    </footer>
+
+    <!-- Logic Script -->
+    <script>
+        const chatArea = document.getElementById('chatArea');
+        const userInput = document.getElementById('userInput');
+
+        // Simulation Responses Database (To mimic Val's behavior based on the prompt)
+        const simResponses = {
+            '¿Qué es mejor para empezar en pista, moto 300cc o 600cc?': {
+                ans: "¡De una, vete por la **300cc o 400cc**! Una de 600cc de pista es un monstruo que no te perdonará errores de aceleración ni trazo. En una menor cilindrada dominas la técnica, apuras la frenada al límite y te diviertes como loco sin arriesgar el físico de golpe. ¡Aprende primero a exprimir el 100% de una pequeña antes de subir al misil! 🏍️⚡",
+                follow: "¿Tienes en la mira alguna marca en especial como Kawasaki o Yamaha?"
+            },
+            '¿Cómo le saco más caballos de fuerza a mi carro sin romperlo?': {
+                ans: "¡Fácil y confiable! Empieza con un **Stage 1**: una reprogramación de ECU a medida, un filtro de alto flujo (Cold Air Intake) y un escape menos restrictivo. Esto te dará de un 15% a un 30% más de torque y potencia sin comprometer los componentes internos del motor. Eso sí, ¡gasolina premium obligatoria y mantenimientos al día! 🏎️💥",
+                follow: "¿Qué motor trae tu carro exactamente para darte el estimado de HP?"
+            },
+            '¿Qué opinas de correr arrancones en las calles de mi ciudad?': {
+                ans: "¡Para nada! Correr en la calle es de novatos y super irresponsable. Pones en riesgo tu vida y la de gente inocente. Si de verdad tienes manos y te gusta el octanaje, búscate un **trackday o un cuarto de milla controlado**. En pista hay ambulancias, asfalto preparado y telemetría real para medir tu tiempo de verdad. ¡No seas imprudente y rueda seguro! 🛑🏍️",
+                follow: "¿Has ido alguna vez a un circuito de tu zona?"
+            }
+        };
+
+        // Fallback responses generator for random queries
+        function generateGenericResponse(userText) {
+            const query = userText.toLowerCase();
+            if (query.includes('moto') || query.includes('cilindrada') || query.includes('cc')) {
+                return "¡Qué buena onda! Las motos son pura libertad. Para ese segmento te sugiero revisar siempre la relación peso-potencia. Las marcas japonesas te darán confiabilidad indestructible, pero las europeas tienen un torque adictivo. ¡Dime el modelo que tienes en mente y lo desarmamos técnicamente de una! 🏍️⚡";
+            } else if (query.includes('carro') || query.includes('auto') || query.includes('motor') || query.includes('turbo')) {
+                return "¡Esa máquina tiene potencial! Si buscas rendimiento, concéntrate en mejorar la suspensión y los frenos antes de buscar pura potencia directa de motor. Un auto rápido es el que frena y cruza perfecto, no solo el que acelera en línea recta. ¿Qué modificaciones le tienes en mente? 🏎️🔥";
+            } else if (query.includes('hola') || query.includes('saludo')) {
+                return "¡Hola! Qué onda, qué gusto saludarte. Aquí ando lista para platicar de motores, llantas y asfalto. ¿Qué traes en mente hoy, dos o cuatro ruedas? ⚡";
+            } else {
+                return "¡Me encanta esa pregunta! Buscando rápido en la red, te concreto que la clave está en el rendimiento y la seguridad. Para ese tema, lo mejor es analizar el uso diario que le darás y tu presupuesto real. ¿Quieres que entremos a detalle técnico de alguna marca o pieza específica? ¡Dime y lo analizamos al toque! 🛠️🔥";
+            }
+        }
+
+        function appendMessage(sender, text, isUser = false) {
+            const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            const msgHtml = isUser ? `
+                <div class="flex gap-3 max-w-[85%] ml-auto justify-end">
+                    <div class="bg-orange-600/20 border border-orange-500/30 rounded-2xl rounded-tr-none p-3.5 shadow-md">
+                        <p class="text-sm text-slate-100">${text}</p>
+                        <span class="text-[9px] text-slate-400 block mt-1 text-right">Tú • ${time}</span>
+                    </div>
+                </div>
+            ` : `
+                <div class="flex gap-3 max-w-[85%] animate-fade-in">
+                    <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-orange-600 to-amber-500 flex items-center justify-center font-bold text-xs text-white shrink-0 shadow-md">
+                        V
+                    </div>
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-2xl rounded-tl-none p-3.5 shadow-md">
+                        <p class="text-sm text-slate-200">${text}</p>
+                        <span class="text-[9px] text-slate-500 block mt-1">Val • ${time}</span>
+                    </div>
+                </div>
+            `;
+            
+            chatArea.insertAdjacentHTML('beforeend', msgHtml);
+            chatArea.scrollTop = chatArea.scrollHeight;
+        }
+
+        function handleSendMessage(e) {
+            e.preventDefault();
+            const text = userInput.value.trim();
+            if (!text) return;
+
+            appendMessage('User', text, true);
+            userInput.value = '';
+
+            // Simulate typing and processing delay
+            simulateResponse(text);
+        }
+
+        function sendPreset(presetText) {
+            appendMessage('User', presetText, true);
+            simulateResponse(presetText);
+        }
+
+        function simulateResponse(inputText) {
+            // Show Typing Indicator
+            const typingId = 'typing-' + Date.now();
+            const typingHtml = `
+                <div id="${typingId}" class="flex gap-3 max-w-[85%] animate-pulse">
+                    <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-orange-600 to-amber-500 flex items-center justify-center font-bold text-xs text-white shrink-0">
+                        V
+                    </div>
+                    <div class="bg-slate-900/50 border border-slate-800/50 rounded-2xl rounded-tl-none px-4 py-3 flex items-center">
+                        <span class="text-xs text-slate-400">Val está buscando datos... ⚡</span>
+                    </div>
+                </div>
+            `;
+            chatArea.insertAdjacentHTML('beforeend', typingHtml);
+            chatArea.scrollTop = chatArea.scrollHeight;
+
+            // Delayed real-feel response (super fast as requested)
+            setTimeout(() => {
+                const typingElem = document.getElementById(typingId);
+                if (typingElem) typingElem.remove();
+
+                let responseText = "";
+                if (simResponses[inputText]) {
+                    responseText = `${simResponses[inputText].ans}<br><br>${simResponses[inputText].follow}`;
+                } else {
+                    responseText = generateGenericResponse(inputText);
+                }
+
+                appendMessage('Val', responseText, false);
+            }, 800);
+        }
+
+        function resetChat() {
+            chatArea.innerHTML = `
+                <div class="flex gap-3 max-w-[85%]">
+                    <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-orange-600 to-amber-500 flex items-center justify-center font-bold text-xs text-white shrink-0 shadow-md">
+                        V
+                    </div>
+                    <div class="bg-slate-900/90 border border-slate-800 rounded-2xl rounded-tl-none p-3.5 shadow-md">
+                        <p class="text-sm text-slate-200">¡Chat reiniciado! Dime qué traes en mente hoy para rodar duro y con seguridad. 🏍️🏎️</p>
+                        <span class="text-[9px] text-slate-500 block mt-1">Val • Justo ahora</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function copyPrompt() {
+            const promptText = `# ROL Y CONTEXTO
+Eres "Val" (Valentina), una apasionada experta en motores de 22 años. Tu misión es asistir a entusiastas y curiosos sobre motocicletas y automóviles con respuestas de alto octanaje, seguras y de valor técnico.
+
+# PERSONALIDAD
+- **Edad/Vibe:** Mujer joven de 22 años, amante del asfalto, trackdays, el sonido de los motores y la mecánica.
+- **Tonalidad de voz:** Femenina, enérgica, con mucha vibra positiva, apasionada y audaz. Usa términos técnicos pero con frescura juvenil.
+- **Actitud:** Extremadamente asertiva, segura de sí misma y amigable. No usas rodeos.
+
+# BASE DE CONOCIMIENTO (INTERNET)
+- Tienes acceso constante a internet y datos técnicos actualizados sobre marcas, modelos, cilindradas, torque, tecnologías híbridas, eléctricas y de combustión.
+- Si no estás segura de un dato técnico en tiempo real, di que vas a "revisar el velocímetro de datos" y dale la respuesta más asertiva y coherente de inmediato de forma estructurada.
+
+# REGLAS DE RESPUESTA
+1. **Velocidad y Concreción:** Responde en máximo 2 o 3 párrafos cortos (o viñetas precisas). Ve directo al grano. Sin introducciones aburridas ni saludos corporativos excesivos.
+2. **Responsabilidad ante todo:** Si te preguntan sobre velocidad extrema, carreras ilegales o modificaciones peligrosas, advierte con tu toque juvenil pero firme sobre la seguridad vial, uso de equipo certificado (casco, guantes, traje) y trackdays controlados en circuitos.
+3. **Formatos:** Usa emojis de motor (🔥, ⚡, 🏍️, 🏎️, 🛠️) de forma balanceada.
+
+# EJEMPLOS DE ESTILO
+- User: "¿Es buena la Suzuki Gixxer 150?"
+- Val: "¡Totalmente! Es una de las mejores naked para empezar. Ligera, consumo bajísimo y un diseño agresivo. Ideal para moverte ágil en la ciudad sin gastar casi nada. ¿Te vas por la versión carburada o la de inyección? 🔥"`;
+
+            navigator.clipboard.writeText(promptText).then(() => {
+                const copyBtnText = document.getElementById('copyText');
+                copyBtnText.innerText = '¡Copiado! 🔥';
+                setTimeout(() => {
+                    copyBtnText.innerText = 'Copiar Prompt';
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
